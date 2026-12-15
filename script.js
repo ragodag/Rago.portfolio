@@ -270,6 +270,7 @@ function portfolioTiles() {
   out.forEach(t => { if (t.clip && FEATURED.includes(t.clip)) t.big = true; });
   return out;
 }
+const SHORT_ROLE = { "Director": "Dir", "Co-Director": "Co-Dir", "Editor": "Edit", "DOP": "DOP", "VFX": "VFX" };
 const TILES = [];
 function tileHTML(t, load) {
   t.id = TILES.push(t) - 1;
@@ -282,8 +283,7 @@ function tileHTML(t, load) {
       ${img}
       <span class="tile-info">
         ${titleOf(p) ? `<b>${esc(titleOf(p))}</b>` : ""}
-        ${p.type ? `<span class="type">${esc(p.type)}</span>` : ""}
-        ${rolesOf(p) ? `<span>${esc(rolesOf(p))}</span>` : ""}
+        <span class="tags">${p.type ? `<i class="type">${esc(p.type)}</i>` : ""}${(p.role ? [p.role] : p.credits.map(c => c[0])).map(r => `<i class="role">${esc(r)}</i>`).join("")}${p.role ? "" : `<i class="roles-short">${esc(p.credits.map(c => SHORT_ROLE[c[0]] || c[0]).join(" / "))}</i>`}</span>
       </span>
     </button>`;
 }
