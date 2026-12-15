@@ -1,211 +1,167 @@
 /* ================================================================
-   YOUR VIDEOS — the only part you need to edit.
+   RAGO — YOUR WORK. This is the only part you need to edit.
 
-   There are three lists below:
-     DIRECTOR      – your main work. Shows as the big scrolling reel.
-     STORYTELLING  – smaller section underneath.
-     VFX           – smaller section underneath.
+   Four lists: PORTFOLIO, CREDITS, STORYTELLING, VFX.
+   Each { ... } block is one project:
 
-   Each { ... } block is one video:
-     title    – video name                      e.g. "Venom"
-     artist   – artist / client / "Short film"
-     link     – paste ANY of these:
-                  YouTube   https://www.youtube.com/watch?v=...
-                  Vimeo     https://vimeo.com/...
-                  Drive     https://drive.google.com/file/d/.../view
-                            (share it as "Anyone with the link")
-                  Instagram https://www.instagram.com/reel/...
-                            (account must be public)
-     thumb    – optional cover image, e.g. "assets/thumbs/venom.jpg"
-                YouTube and Drive covers load automatically.
-                Instagram has none, so add one here for those.
-     vertical – true for 9:16 videos (Instagram reels are vertical
-                automatically)
-     preview  – optional short silent loop, e.g. "assets/previews/venom.mp4"
-     date, place – e.g. "March 2026", "London"
-     credits  – list of [role, name] pairs
+     title       – project name                       "Venom"
+     artist      – artist / client                    "Maya Wasserman"
+     link        – YouTube, Vimeo, Google Drive or Instagram link
+                   (leave "" if it isn't posted yet: the page says
+                   "full video coming soon")
+     description – a sentence or two about it (optional)
+     year, place, runtime – optional, e.g. "2025", "Manchester", "3 min"
+     credits     – list of [role, name] pairs
+     role        – (CREDITS list only) what you did, e.g. "1st Assistant Director"
+     clips       – short silent clips, by name. A clip called "clip-10"
+                   is the file assets/previews/clip-10.mp4, and its
+                   still is assets/thumbs/clip-10.jpg
+     cover       – which clip's still to use as the project's main image
+                   (optional; otherwise the first clip, or the YouTube
+                   thumbnail if it has no clips)
+     tint        – optional background colour when its tile is hovered,
+                   e.g. "#2b4a3a" (otherwise worked out from the still)
 
-   Blank blocks show as red "ADD VIDEO" frames. Delete any you don't
-   need, or copy-paste a block to add more. Order = order on the site.
+   Anything left empty simply doesn't show on the site.
 ================================================================ */
 
-const DIRECTOR = [
+const PORTFOLIO = [
   {
-    title: "",          // ← type the video's title here
-    artist: "",         // ← and the artist
+    slug: "deebo",
+    title: "Deebo",
+    artist: "Zaani",
     link: "https://www.youtube.com/watch?v=ZV2RTrbZaJE",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["Director", "Rago"],
-      ["DOP", "Rago"],
-      ["VFX & Mixed Media", "Rago"],
-    ],
+    description: "",
+    year: "", place: "", runtime: "",
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    clips: ["clip-29", "clip-27", "clip-28"],
   },
   {
+    slug: "venom",
     title: "Venom",
     artist: "Maya Wasserman",
     link: "https://www.youtube.com/watch?v=XeZf6Ao2duw",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["Co-Director", "Rago"],
-      ["DOP", "Rago"],
-    ],
+    description: "",
+    year: "", place: "", runtime: "",
+    credits: [["Co-Director", "Rago"], ["DOP", "Rago"]],
+    clips: ["clip-10", "clip-13", "clip-20", "clip-12", "clip-2", "clip-16", "clip-6", "clip-19"],
   },
   {
-    title: "",          // ← type the video's title here
-    artist: "",         // ← and the artist
+    slug: "butterfly-tats",
+    title: "Butterfly Tats",
+    artist: "BIG44",
     link: "https://www.youtube.com/watch?v=y59JEVTx2Zw",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["Director", "Rago"],
-      ["DOP", "Rago"],
-      ["Editor", "Rago"],
-    ],
+    description: "",
+    year: "", place: "", runtime: "",
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    clips: ["clip-23", "clip-14"],
+  },
+  // ---- add links and details when they're out ----
+  {
+    slug: "saturday-night-fever",
+    title: "Saturday Night Fever",
+    artist: "",
+    link: "https://www.youtube.com/watch?v=kvDiif00TVM",
+    description: "",
+    year: "", place: "", runtime: "",
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    clips: ["clip-4", "clip-11"],
+  },
+  {
+    slug: "wedding",
+    title: "Wedding",
+    artist: "",
+    link: "https://www.youtube.com/watch?v=JHdFj8AFypc",
+    description: "",
+    year: "", place: "", runtime: "",
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    clips: ["clip-26", "clip-24", "clip-25"],
+  },
+  {
+    slug: "leafy-eyes",
+    title: "Eyes",
+    artist: "Leafy",
+    link: "",
+    description: "",
+    year: "", place: "", runtime: "",
+    credits: [],
+    clips: ["clip-21", "clip-9", "clip-7"],
+  },
+  {
+    slug: "football",
+    title: "Football",
+    artist: "",
+    link: "",
+    description: "",
+    year: "", place: "", runtime: "",
+    credits: [],
+    clips: ["clip-8", "clip-3"],
+  },
+];
+
+// Order of the tiles on the Portfolio page (best-looking first).
+// Use a clip name, or "<slug>#1" … "#4" for frames of a project with no clips yet.
+// Leave it empty [] to mix all projects automatically.
+const PORTFOLIO_ORDER = [
+  "clip-10", "clip-29", "clip-26", "clip-4",
+  "clip-21", "clip-8", "clip-13",
+  "clip-23", "clip-27", "clip-20", "clip-24",
+  "clip-9", "clip-11", "clip-12",
+  "clip-3", "clip-2", "clip-25", "clip-28",
+  "clip-14", "clip-16", "clip-7",
+  "clip-6", "clip-19",
+];
+
+const CREDITS = [
+  {
+    title: "Been Around",
+    artist: "Suggz",
+    role: "Production Assistant",
+    link: "https://www.youtube.com/watch?v=GdNEZhWKI7c",
+  },
+  {
+    title: "idk idk",
+    artist: "Jim Legxacy",
+    role: "VHS Footage",
+    link: "https://www.youtube.com/watch?v=sZzvQP2fV-c",
+  },
+  {
+    title: "Christmas Advert",
+    artist: "",
+    role: "1st Assistant Director",
+    link: "https://youtu.be/i4oZswjdq8U",
   },
 ];
 
 const STORYTELLING = [
   {
-    title: "",          // ← type the video's title here
-    artist: "",
-    link: "https://www.youtube.com/watch?v=JHdFj8AFypc",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["Director", "Rago"],
-      ["DOP", "Rago"],
-      ["Editor", "Rago"],
-    ],
-  },
-  {
-    title: "",          // ← type the video's title here
-    artist: "",
+    slug: "haniel",
+    title: "Haniel",
     link: "https://www.youtube.com/watch?v=qx9fIa0xMls",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["Director", "Rago"],
-      ["DOP", "Rago"],
-      ["Editor", "Rago"],
-    ],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    clips: ["clip-22", "clip-17", "clip-18", "clip-15"],
   },
   {
-    title: "",          // ← type the video's title here
-    artist: "",
+    slug: "lagos",
+    title: "Lagos",
     link: "https://www.youtube.com/watch?v=9fNABqHT-Us",
-    thumb: "",
-    date: "",
     place: "Nigeria",
-    credits: [
-      ["Director", "Rago"],
-      ["DOP", "Rago"],
-      ["Editor", "Rago"],
-    ],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    clips: ["clip-5", "clip-1"],
   },
   {
-    title: "",          // ← type the video's title here
-    artist: "",
-    link: "https://www.youtube.com/watch?v=kvDiif00TVM",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["Director", "Rago"],
-      ["DOP", "Rago"],
-      ["Editor", "Rago"],
-    ],
-  },
-  {
-    title: "",          // ← type the video's title here
-    artist: "",
+    title: "",
     link: "https://www.youtube.com/watch?v=v5cRz5RQFWQ",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["Director", "Rago"],
-      ["DOP", "Rago"],
-      ["Editor", "Rago"],
-    ],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
   },
 ];
 
 const VFX = [
-  {
-    title: "",          // ← type the video's title here
-    artist: "",
-    link: "https://www.youtube.com/watch?v=iPWheZtWQqQ",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["VFX", "Rago"],
-    ],
-  },
-  {
-    title: "",          // ← type the video's title here
-    artist: "Mixed media edit",
-    link: "https://www.youtube.com/watch?v=w_TH3eFcsXo",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["Edit", "Rago"],
-      ["VFX", "Rago"],
-    ],
-  },
-  {
-    title: "",          // ← type the video's title here
-    artist: "",
-    link: "https://youtu.be/EnLFfrnczu0",
-    thumb: "",
-    date: "",
-    place: "",
-    credits: [
-      ["VFX", "Rago"],
-    ],
-  },
+  { title: "", link: "https://www.youtube.com/watch?v=iPWheZtWQqQ", credits: [["VFX", "Rago"]] },
+  { title: "", artist: "Mixed media edit", link: "https://www.youtube.com/watch?v=w_TH3eFcsXo", credits: [["Edit", "Rago"], ["VFX", "Rago"]] },
+  { title: "", link: "https://youtu.be/EnLFfrnczu0", credits: [["VFX", "Rago"]] },
 ];
 
-// CREDITS – work you assisted on (runner, production assistant, etc.).
-// "role" shows under each video so people know what you did on it.
-const CREDITS = [
-  {
-    title: "",          // ← type the video's title here
-    artist: "Suggz",
-    role: "Production Assistant",
-    link: "https://www.youtube.com/watch?v=GdNEZhWKI7c",
-    thumb: "",
-    date: "",
-    place: "",
-  },
-  {
-    title: "",          // ← type the video's title here
-    artist: "",         // ← and the artist
-    role: "VHS Footage",
-    link: "https://www.youtube.com/watch?v=sZzvQP2fV-c",
-    thumb: "",
-    date: "",
-    place: "",
-  },
-  {
-    title: "",          // ← type the video's title here
-    artist: "",         // ← and the artist
-    role: "1st Assistant Director",
-    link: "https://youtu.be/i4oZswjdq8U",
-    thumb: "",
-    date: "",
-    place: "",
-  },
-];
 
 /* ================================================================
    You don't need to edit anything below here.
@@ -214,278 +170,485 @@ const CREDITS = [
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, "0");
 const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-// All videos in one list, each tagged with its section
-const SECTIONS = { director: DIRECTOR, storytelling: STORYTELLING, vfx: VFX, credits: CREDITS };
-const PROJECTS = [];
-for (const [section, list] of Object.entries(SECTIONS)) {
-  list.forEach((p, k) => PROJECTS.push({
-    ...p, section, n: k,
-    credits: p.credits || (p.role ? [[p.role, "Rago"]] : []),
-  }));
-}
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// Work out what kind of link each video has
+const PAGES = { portfolio: "PORTFOLIO", credits: "CREDITS", passion: "PASSION PROJECTS" };
+const SECTION_NAMES = { portfolio: "PORTFOLIO", credits: "CREDITS", storytelling: "STORYTELLING", vfx: "VFX" };
+const PAGE_OF = { portfolio: "portfolio", credits: "credits", storytelling: "passion", vfx: "passion" };
+
+/* ---------- one list of all projects ---------- */
+const PROJECTS = [];
+const usedSlugs = new Set();
+const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+for (const [section, list] of Object.entries({ portfolio: PORTFOLIO, credits: CREDITS, storytelling: STORYTELLING, vfx: VFX })) {
+  list.forEach((src, n) => {
+    const p = { ...src, section, n, i: PROJECTS.length };
+    p.clips = (p.clips || []).filter(Boolean);
+    p.credits = p.credits || (p.role ? [[p.role, "Rago"]] : []);
+    let slug = p.slug || slugify(p.title || "") || `${section}-${n + 1}`;
+    while (usedSlugs.has(slug)) slug += "-2";
+    usedSlugs.add(slug); p.slug = slug;
+    PROJECTS.push(p);
+  });
+}
+const bySlug = Object.fromEntries(PROJECTS.map(p => [p.slug, p]));
+
+// what kind of link a project has
 function sourceOf(p) {
-  const u = (p.link || p.youtube || p.vimeo || "").trim();
+  const u = (p.link || "").trim();
   let m;
   if ((m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)))
-    return { embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`,
-             cover: `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg` };
+    return { yt: m[1], embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0` };
   if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))
     return { embed: `https://player.vimeo.com/video/${m[1]}?autoplay=1&dnt=1` };
   if ((m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/)))
-    return { embed: `https://drive.google.com/file/d/${m[1]}/preview`,
-             cover: `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600` };
+    return { embed: `https://drive.google.com/file/d/${m[1]}/preview`, still: `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600` };
   if ((m = u.match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([\w-]+)/)))
     return { embed: `https://www.instagram.com/p/${m[1]}/embed`, vertical: true };
   return {};
 }
-const titleOf = p => p.title || p.artist || "";   // never shows "Untitled"
-// With no artist filled in, show what you did on it instead (e.g. "DIRECTOR / DOP / EDITOR")
-const artistOf = p => p.artist || (p.credits || []).map(c => c[0]).join(" / ");
-const coverOf = p => p.thumb || sourceOf(p).cover || "";
-const isVertical = p => p.vertical ?? !!sourceOf(p).vertical;
+const stillOf = c => `assets/thumbs/${c}.jpg`;
+const clipOf = c => `assets/previews/${c}.mp4`;
+const titleOf = p => p.title || p.artist || "";
+const rolesOf = p => p.role || p.credits.map(c => c[0]).join(" / ");
+const nameOf = p => titleOf(p) || `${SECTION_NAMES[p.section]} ${pad(p.n + 1)}`;
+// the project's main image
+function coverOf(p) {
+  if (p.thumb) return { src: p.thumb };
+  const c = p.cover || p.clips[0];
+  if (c) return { src: stillOf(c), clip: c };
+  const s = sourceOf(p);
+  if (s.yt) return { src: `https://i.ytimg.com/vi/${s.yt}/sddefault.jpg`, yt: s.yt, ytCrop: true };
+  if (s.still) return { src: s.still };
+  return null;
+}
 
-// Some YouTube videos have no high-res thumbnail; YouTube then sends a small grey
-// placeholder (120px wide). When that happens, swap to the standard thumbnail.
-document.addEventListener("load", e => {
-  const img = e.target;
-  if (img.tagName === "IMG" && /\/(maxres|sd)default\.jpg/.test(img.src) && img.naturalWidth <= 120) {
-    img.src = img.src.replace(/(maxres|sd)default/, "hqdefault");
+/* ---------- tiles ---------- */
+// YouTube's frames from inside the video (used when a project has no clips yet)
+const YT_FRAMES = ["sddefault", "hq1", "hq2", "hq3"];
+const YT_START = [12, 35, 70, 105];
+function tileFor(p, token) {
+  // token: a clip name, or k (0–3) for a YouTube frame
+  if (typeof token === "string") return { p, still: stillOf(token), clip: token };
+  const yt = sourceOf(p).yt;
+  if (!yt) return { p, still: coverOf(p)?.src };
+  return { p, still: `https://i.ytimg.com/vi/${yt}/${YT_FRAMES[token]}.jpg`, yt, start: YT_START[token], ytCrop: true };
+}
+function portfolioTiles() {
+  const list = PROJECTS.filter(p => p.section === "portfolio");
+  const all = new Map();   // token -> tile
+  for (const p of list) {
+    if (p.clips.length) p.clips.forEach(c => all.set(c, tileFor(p, c)));
+    else if (sourceOf(p).yt) YT_FRAMES.forEach((_, k) => all.set(`${p.slug}#${k + 1}`, tileFor(p, k)));
+    else if (coverOf(p)) all.set(p.slug, tileFor(p, 0));
   }
-}, true);
-document.addEventListener("error", e => {
-  const img = e.target;
-  if (img.tagName !== "IMG") return;
-  if (/\/(maxres|sd)default\.jpg/.test(img.src)) {
-    img.src = img.src.replace(/(maxres|sd)default/, "hqdefault");
-  } else if (img.src.includes("drive.google.com/thumbnail")) {
-    img.outerHTML = `<span class="slot">PLAY</span>`;
-  }
-}, true);
-
-/* ---------- build the video walls ---------- */
-PROJECTS.forEach((p, i) => p.i = i);
-
-// Thumbnails: YouTube's 640px "sd" image is sharp but small, so it loads fast.
-const thumbOf = p => {
-  if (p.thumb) return p.thumb;
-  const id = (p.link || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
-  return id ? `https://i.ytimg.com/vi/${id}/sddefault.jpg` : coverOf(p);
-};
-// Split a list into rows of up to 3 (e.g. 5 videos -> 3 + 2)
-const toRows = list => {
-  const rows = Math.ceil(list.length / 3), out = [];
-  let k = 0;
-  for (let r = 0; r < rows; r++) {
-    const n = Math.ceil((list.length - k) / (rows - r));
-    out.push(list.slice(k, k + n)); k += n;
-  }
+  const out = [];
+  for (const t of PORTFOLIO_ORDER) if (all.has(t)) { out.push(all.get(t)); all.delete(t); }
+  // anything not in PORTFOLIO_ORDER: mixed in project by project
+  const rest = list.map(p => [...all.entries()].filter(([, t]) => t.p === p).map(([, t]) => t));
+  for (let k = 0; rest.some(r => r[k]); k++) for (const r of rest) if (r[k]) out.push(r[k]);
   return out;
-};
-function tileHTML(p, eager) {
-  const img = thumbOf(p);
-  const hasLink = !!sourceOf(p).embed;
+}
+const TILES = [];
+function tileHTML(t, load) {
+  t.id = TILES.push(t) - 1;
+  const p = t.p, label = [titleOf(p), rolesOf(p)].filter(Boolean).join(", ");
+  const img = t.still
+    ? `<span class="thumb${t.ytCrop ? " yt" : ""}"><img src="${esc(t.still)}" alt="" decoding="async" ${load}></span>`
+    : `<span class="slot">VIDEO COMING SOON</span>`;
   return `
-    <button class="tile" type="button" data-i="${p.i}" aria-label="Play ${esc(titleOf(p) || "video")}">
-      ${img ? `<img src="${esc(img)}" alt="" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`
-            : `<span class="slot">${hasLink ? "PLAY" : "ADD VIDEO"}</span>`}
+    <button class="tile" type="button" data-t="${t.id}" aria-label="Open ${esc(label || nameOf(p))}">
+      ${img}
       <span class="tile-info">
         ${titleOf(p) ? `<b>${esc(titleOf(p))}</b>` : ""}
-        <span>${esc(p.role || (p.title ? artistOf(p) : (p.credits || []).map(c => c[0]).join(" / ")))}</span>
+        ${rolesOf(p) ? `<span>${esc(rolesOf(p))}</span>` : ""}
       </span>
     </button>`;
 }
-for (const name of Object.keys(SECTIONS)) {
-  const list = PROJECTS.filter(p => p.section === name);
-  const box = document.getElementById(`mosaic-${name}`);
-  const eager = name === "director" || name === "credits";   // the first page loads first
-  const rows = toRows(list);
-  box.style.setProperty("--rows", rows.length);
-  box.innerHTML = rows.map(r => `<div class="m-row">${r.map(p => tileHTML(p, eager)).join("")}</div>`).join("");
-  const count = document.getElementById(`count-${name}`);
-  if (count) count.textContent = pad(list.length);
+function buildGrid(id, tiles, firstPage) {
+  // the first 8 tiles of the opening page load at once; everything else loads as it nears the screen
+  $(id).innerHTML = tiles.map((t, k) =>
+    tileHTML(t, firstPage && k < 8 ? (k < 4 ? 'fetchpriority="high"' : "") : 'loading="lazy"')).join("");
 }
-// Once the first page has loaded, quietly fetch the Passion Projects thumbnails too
-addEventListener("load", () => setTimeout(() =>
-  document.querySelectorAll('#passion img[loading="lazy"]').forEach(i => i.loading = "eager"), 600));
+buildGrid("#grid-portfolio", portfolioTiles(), true);
+for (const s of ["credits", "storytelling", "vfx"]) {
+  const list = PROJECTS.filter(p => p.section === s);
+  buildGrid(`#grid-${s}`, list.map(p => {
+    const c = coverOf(p);
+    return c?.clip ? tileFor(p, c.clip) : tileFor(p, 0);
+  }), false);
+  const count = document.getElementById(`count-${s}`);
+  if (count) count.textContent = `${pad(list.length)} ${list.length === 1 ? "FILM" : "FILMS"}`;
+}
 
-/* ---------- bottom bar text ---------- */
-const PAGE_SECTIONS = { work: ["director", "credits"], passion: ["storytelling", "vfx"] };
-const SECTION_NAMES = { director: "DIRECTOR", credits: "CREDITS", storytelling: "STORYTELLING", vfx: "VFX" };
+// broken thumbnails: YouTube's 640px still falls back to its 480px one; a missing frame removes its tile
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img.tagName !== "IMG") return;
+  if (/\/sddefault\.jpg/.test(img.src)) img.src = img.src.replace("sddefault", "hqdefault");
+  else if (/\/hq\d\.jpg/.test(img.src)) img.closest(".tile")?.remove();
+  else if (img.closest(".tile")) img.closest(".thumb").outerHTML = `<span class="slot">PLAY</span>`;
+}, true);
+document.addEventListener("load", e => {
+  const img = e.target;   // YouTube sends a tiny grey picture instead of an error for missing stills
+  if (img.tagName === "IMG" && /i\.ytimg\.com/.test(img.src) && img.naturalWidth <= 120) {
+    if (/\/sddefault\.jpg/.test(img.src)) img.src = img.src.replace("sddefault", "hqdefault");
+    else img.closest(".tile")?.remove();
+  }
+}, true);
+
+/* ---------- background tint from the hovered tile ---------- */
+const PAPER = [255, 248, 246];
+const tintCache = new Map();
+function tintOf(t) {
+  if (t.p.tint) return Promise.resolve(t.p.tint);
+  if (!t.still) return Promise.resolve(null);
+  if (tintCache.has(t.still)) return tintCache.get(t.still);
+  const job = new Promise(resolve => {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => {
+      try {
+        const c = document.createElement("canvas"); c.width = 24; c.height = 14;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.drawImage(im, 0, 0, 24, 14);
+        const d = g.getImageData(0, 0, 24, 14).data;
+        let r = 0, gr = 0, b = 0, w = 0;
+        for (let k = 0; k < d.length; k += 4) {
+          const mx = Math.max(d[k], d[k + 1], d[k + 2]), mn = Math.min(d[k], d[k + 1], d[k + 2]);
+          const wt = 1 + (mx - mn) / 40;               // favour colourful pixels over grey/black
+          r += d[k] * wt; gr += d[k + 1] * wt; b += d[k + 2] * wt; w += wt;
+        }
+        const mix = .2;                                // a soft wash, so text stays readable
+        resolve(`rgb(${[r, gr, b].map((v, k) => Math.round(PAPER[k] * (1 - mix) + (v / w) * mix)).join(",")})`);
+      } catch { resolve(null); }                       // picture not allowed to be read: keep the normal colour
+    };
+    im.onerror = () => resolve(null);
+    im.src = t.still;
+  });
+  tintCache.set(t.still, job);
+  return job;
+}
+let tintFor = null;
+function setTint(t) {
+  tintFor = t;
+  if (!t) { document.documentElement.style.removeProperty("--bg"); return; }
+  tintOf(t).then(c => { if (tintFor === t && c) document.documentElement.style.setProperty("--bg", c); });
+}
+
+/* ---------- hover: play the tile's clip ---------- */
+const canPreview = finePointer && !reduceMotion && !navigator.connection?.saveData;
+let previewTimer = null, previewBox = null;
+function stopPreview() {
+  clearTimeout(previewTimer);
+  const old = previewBox?.querySelector(".hover-preview");
+  if (old) { old.querySelector("video")?.pause(); old.remove(); }
+  previewBox = null;
+}
+function startPreview(box, t) {
+  if (!t.clip && !t.yt) return;
+  stopPreview();
+  previewBox = box;
+  previewTimer = setTimeout(() => {
+    const wrap = document.createElement("span");
+    wrap.className = "hover-preview";
+    wrap.setAttribute("aria-hidden", "true");
+    box.appendChild(wrap);
+    if (t.clip) {                                   // your own clip: tiny, quick to start
+      const v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.src = clipOf(t.clip);
+      v.addEventListener("playing", () => wrap.classList.add("on"), { once: true });
+      wrap.appendChild(v);
+      v.play().catch(() => {});
+    } else {                                        // no clip yet: a muted YouTube preview
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${t.yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${t.yt}&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&start=${t.start || 12}`;
+      f.allow = "autoplay; encrypted-media"; f.tabIndex = -1; f.title = "Preview";
+      f.addEventListener("load", () => setTimeout(() => wrap.classList.add("on"), 700));
+      wrap.appendChild(f);
+    }
+  }, t.clip ? 120 : 450);
+}
+
 let hovered = null;
+document.querySelectorAll(".tile").forEach(box => {
+  const t = TILES[+box.dataset.t];
+  const on = () => {
+    hovered = t; updateHud(); setTint(t);
+    if (canPreview || (box.matches(":focus-visible") && !reduceMotion)) startPreview(box, t);
+  };
+  const off = () => { if (hovered === t) { hovered = null; updateHud(); setTint(null); } stopPreview(); };
+  if (finePointer) { box.addEventListener("mouseenter", on); box.addEventListener("mouseleave", off); }
+  box.addEventListener("focus", () => { if (box.matches(":focus-visible")) on(); });
+  box.addEventListener("blur", off);
+});
+addEventListener("scroll", () => { if (previewBox && !previewBox.matches(":hover, :focus-visible")) { stopPreview(); } }, { passive: true });
+
+/* ---------- bottom bar ---------- */
+let page = null;
 function currentSection() {
-  const ids = PAGE_SECTIONS[onPassion() ? "passion" : "work"];
-  let on = ids[0];
-  for (const id of ids.slice(1)) if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .45) on = id;
-  return on;
+  if (page !== "passion") return page;
+  return document.getElementById("vfx").getBoundingClientRect().top < innerHeight * .55 ? "vfx" : "storytelling";
 }
 function updateHud() {
-  const sec = hovered ? hovered.section : currentSection();
+  if (!page) return;
+  const sec = currentSection();
+  $("#pageLabel").textContent = PAGES[page];
   document.querySelectorAll("[data-goto]").forEach(b => b.classList.toggle("is-on", b.dataset.goto === sec));
-  const list = SECTIONS[sec];
   if (hovered) {
-    $("#nowTitle").textContent = (titleOf(hovered) || SECTION_NAMES[hovered.section]).toUpperCase();
-    $("#nowCredit").textContent = (hovered.role || artistOf(hovered)).toUpperCase();
-    $("#nowIndex").textContent = pad(hovered.n + 1);
-  } else {
-    $("#nowTitle").textContent = SECTION_NAMES[sec];
-    $("#nowCredit").textContent = onPassion() ? "PASSION PROJECTS" : sec === "credits" ? "ON-SET WORK" : "DIRECTOR WORK";
-    $("#nowIndex").textContent = "01";
+    const list = PROJECTS.filter(q => q.section === hovered.p.section);
+    $("#nowTitle").textContent = nameOf(hovered.p).toUpperCase();
+    $("#nowCredit").textContent = rolesOf(hovered.p).toUpperCase();
+    $("#counter").innerHTML = `<b>${pad(hovered.p.n + 1)}</b> – ${pad(list.length)}`;
+    return;
   }
-  $("#total").textContent = pad(list.length);
+  const n = PROJECTS.filter(q => q.section === sec).length;
+  if (page === "passion") {
+    $("#nowTitle").textContent = sec === "storytelling" ? "01/02 STORYTELLING, VFX BELOW" : "02/02 VFX";
+    $("#nowCredit").textContent = "";
+  } else {
+    $("#nowTitle").textContent = "";
+    $("#nowCredit").textContent = page === "credits" ? "ON-SET WORK" : "DIRECTOR / DOP / EDITOR";
+  }
+  $("#counter").innerHTML = `<b>${pad(n)}</b> ${n === 1 ? "FILM" : "FILMS"}`;
 }
 let hudQueued = false;
 addEventListener("scroll", () => {
-  if (!hudQueued) { hudQueued = true; requestAnimationFrame(() => { hudQueued = false; updateHud(); }); }
+  if (hudQueued) return;
+  hudQueued = true;
+  requestAnimationFrame(() => { hudQueued = false; updateHud(); updateCue(); });
 }, { passive: true });
-document.querySelectorAll(".tile").forEach(t => {
-  const p = PROJECTS[+t.dataset.i];
-  const on = () => { hovered = p; updateHud(); };
-  const off = () => { if (hovered === p) { hovered = null; updateHud(); } };
-  t.addEventListener("mouseenter", on); t.addEventListener("focus", on);
-  t.addEventListener("mouseleave", off); t.addEventListener("blur", off);
-});
+addEventListener("resize", () => updateCue());
 
-/* ---------- two pages: WORK and PASSION PROJECTS (#passion) ---------- */
-const onPassion = () => document.body.classList.contains("on-passion");
-function showPage() {
-  const passion = location.hash === "#passion";
-  if (typeof closeAll === "function") closeAll();
-  document.body.classList.toggle("on-passion", passion);
-  $("#passion").hidden = !passion;
-  document.querySelectorAll("[data-page-link]").forEach(a => a.classList.toggle("is-on", a.dataset.pageLink === (passion ? "passion" : "work")));
-  document.title = passion ? "Passion Projects — RAGO" : "RAGO — Director";
-  scrollTo({ top: 0 });
-  hovered = null;
-  updateHud();
+/* ---------- "there's more below" cue ---------- */
+const cue = $("#scrollCue");
+function updateCue() {
+  const entered = document.body.classList.contains("entered");
+  const overlay = !$("#project").hidden || !$("#info").hidden;
+  const more = document.documentElement.scrollHeight - innerHeight - scrollY > 140;
+  cue.classList.toggle("show", entered && !overlay && more && scrollY < 80);
+}
+cue.addEventListener("click", () => scrollBy({ top: innerHeight * .7, behavior: reduceMotion ? "auto" : "smooth" }));
+
+/* ---------- what can be reached by Tab / screen readers right now ---------- */
+function syncInert() {
+  const gateUp = !document.body.classList.contains("entered");
+  const popupUp = !$("#project").hidden || !$("#info").hidden;
+  for (const el of document.querySelectorAll(".page, .hud, .scroll-cue")) el.inert = gateUp || popupUp;
+  $("#gate").inert = !gateUp || popupUp;
 }
 
-// Red wipe between pages. Skipped on first load and for people who prefer less motion.
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let firstPage = true, wiping = false;
-function goPage() {
-  const wantPassion = location.hash === "#passion";
-  if (firstPage || reduceMotion || !document.body.classList.contains("entered")) { showPage(); return; }
-  if (wantPassion === onPassion() || wiping) { if (!wiping) showPage(); return; }
-  wiping = true;
-  const wipe = $("#wipe");
-  $("#wipeText").textContent = wantPassion ? "PASSION PROJECTS" : "DIRECTOR WORK";
-  wipe.className = "wipe in";
-  setTimeout(() => {
-    showPage();                                   // reads the address again, so fast double-clicks end up right
-    wipe.className = "wipe out";
-    setTimeout(() => { wipe.className = "wipe"; wiping = false; }, 600);
-  }, 480);
+/* ---------- pages and addresses: #portfolio, #credits, #passion, #p/<project> ---------- */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+function parseRoute() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith("p/")) {
+    const p = bySlug[h.slice(2)];
+    if (p) return { page: PAGE_OF[p.section], project: p };
+  }
+  return { page: PAGES[h] ? h : "portfolio", project: null };
 }
-addEventListener("hashchange", goPage);
-addEventListener("popstate", goPage);
-// "WORK" / "BACK TO DIRECTOR WORK" links: go to the main page without a "#" in the address
-document.querySelectorAll('a[href="#"]:not([data-home])').forEach(a => a.addEventListener("click", e => {
-  e.preventDefault();
-  if (location.hash) history.pushState("", "", location.pathname + location.search);
-  goPage();
-}));
-
-/* ---------- section links (bottom-left) ---------- */
-document.querySelectorAll("[data-goto]").forEach(btn => btn.addEventListener("click", () => {
-  const id = btn.dataset.goto;
-  if (id === "director" || id === "storytelling") scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  else document.getElementById(id).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-}));
+function showPage(name) {
+  page = name;
+  document.querySelectorAll(".page").forEach(el => el.hidden = el.dataset.page !== name);
+  document.querySelectorAll("[data-page-link]").forEach(a => {
+    const on = a.dataset.pageLink === name;
+    a.classList.toggle("is-on", on);
+    on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  });
+  document.body.dataset.page = name;
+  hovered = null; setTint(null); stopPreview();
+  scrollTo({ top: 0, behavior: "instant" });
+  updateHud(); updateCue();
+}
+let wiping = false, firstRoute = true, pageY = 0, cameFromSite = false, pendingTileClick = false;
+function route() {
+  const r = parseRoute();
+  if (wiping) return;
+  const entered = document.body.classList.contains("entered");
+  const pageChange = r.page !== page;
+  const apply = () => {
+    if (pageChange) showPage(r.page);
+    if (r.project) openProject(r.project);
+    else closeProjectView();
+    if (!r.project && history.state?.info !== true) closeInfo(true);
+    document.title = r.project ? `${nameOf(r.project)} — RAGO` : `RAGO — ${PAGES[r.page][0] + PAGES[r.page].slice(1).toLowerCase()}`;
+  };
+  if (pageChange && entered && !firstRoute && !reduceMotion && $("#project").hidden) {
+    wiping = true;
+    $("#wipeText").textContent = PAGES[r.page];
+    const w = $("#wipe");
+    w.className = "wipe in";
+    setTimeout(() => {
+      apply();
+      w.className = "wipe out";
+      setTimeout(() => { w.className = "wipe"; wiping = false; if (parseRoute().page !== page) route(); }, 600);
+    }, 480);
+  } else apply();
+  firstRoute = false;
+}
+addEventListener("hashchange", route);
+addEventListener("popstate", () => setTimeout(route, 0));   // hashchange may also fire; route() is safe to repeat
 
 /* ---------- project page ---------- */
 const project = $("#project");
-let current = 0, lastFocus = null;
-
-function openProject(i) {
+let current = null, lastFocus = null;
+function openProject(p) {
   stopPreview();
-  current = i;
-  const p = PROJECTS[i];
-  const cover = thumbOf(p);
-  const playable = !!sourceOf(p).embed;
-
-  $("#pMedia").innerHTML = cover
-    ? `<img src="${esc(cover)}" alt="">`
-    : `<span class="slot">${playable ? "" : "NO VIDEO YET<br>PASTE A LINK FOR THIS VIDEO IN SCRIPT.JS"}</span>`;
-  $(".p-frame").classList.toggle("is-vertical", isVertical(p));
-  $("#pPlay").hidden = !playable;
-  $("#pTitle").textContent = titleOf(p) || SECTION_NAMES[p.section];
-  $("#pArtist").textContent = p.title ? (p.artist || "") : "";   // roles are already listed under CREDIT
-  $("#pCredits").innerHTML = (p.credits || []).map(([r, n]) => `<dt>${esc(r)}</dt><dd>${esc(n || "—")}</dd>`).join("");
-  $("#pDate").textContent = p.date || "";
-  $("#pPlace").textContent = p.place || "";
-
-  if (project.hidden) lastFocus = document.activeElement;
+  const wasOpen = !project.hidden;
+  if (!wasOpen) {
+    pageY = scrollY; lastFocus = document.activeElement;
+    cameFromSite = pendingTileClick;   // opened from a tile (CLOSE = Back) or from a shared link (CLOSE = its page)
+  }
+  pendingTileClick = false;
+  current = p;
+  const s = sourceOf(p), cover = coverOf(p);
+  $("#pTitle").textContent = nameOf(p);
+  $("#pArtist").textContent = p.title ? (p.artist || "") : "";
+  $("#pArtist").hidden = !$("#pArtist").textContent;
+  $("#pDesc").innerHTML = p.description ? `<p>${esc(p.description)}</p>` : "";
+  // the video only loads when PLAY is pressed, so the page opens instantly
+  const frame = $("#pFrame");
+  frame.classList.toggle("is-vertical", !!(p.vertical ?? s.vertical));
+  if (s.embed) {
+    frame.innerHTML = `
+      <button type="button" class="p-facade" aria-label="Play ${esc(nameOf(p))}">
+        ${cover ? `<span class="thumb${cover.ytCrop ? " yt" : ""}"><img src="${esc(cover.src)}" alt=""></span>` : ""}
+        <span class="p-play">PLAY</span>
+      </button>`;
+    frame.querySelector(".p-facade").addEventListener("click", () => {
+      frame.innerHTML = `<iframe src="${esc(s.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+        referrerpolicy="strict-origin-when-cross-origin" title="${esc(nameOf(p))}"></iframe>`;
+    });
+  } else {
+    // not posted yet: show the clip on loop instead
+    const c = cover?.clip;
+    frame.innerHTML = `
+      ${c ? `<video src="${esc(clipOf(c))}" poster="${esc(cover.src)}" muted loop playsinline ${reduceMotion ? "" : "autoplay"}></video>`
+          : cover ? `<span class="thumb"><img src="${esc(cover.src)}" alt=""></span>` : ""}
+      <span class="p-soon">FULL VIDEO COMING SOON</span>`;
+  }
+  $("#pCredits").innerHTML = p.credits.length
+    ? `<dt class="p-label">CREDITS</dt><dd></dd>` + p.credits.map(([r, n]) => `<dt>${esc(r)}</dt><dd>${esc(n || "")}</dd>`).join("")
+    : "";
+  const meta = [["YEAR", p.year], ["PLACE", p.place], ["RUNTIME", p.runtime]].filter(([, v]) => v);
+  $("#pMeta").innerHTML = meta.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  const more = p.clips.filter(c => c !== cover?.clip);
+  $("#pMore").hidden = !more.length;
+  $("#pStrip").innerHTML = more.map(c => `
+    <span class="p-clip"><img src="${esc(stillOf(c))}" alt="" loading="lazy" decoding="async"
+      data-clip="${esc(c)}"></span>`).join("");
+  const many = PROJECTS.filter(q => q.section === p.section).length > 1;
+  $("#pPrev").hidden = $("#pNext").hidden = !many;
   project.hidden = false;
   project.querySelector(".p-scroll").scrollTop = 0;
   document.body.classList.add("locked");
-  $("#pPlay").hidden ? project.querySelector("[data-close]").focus() : $("#pPlay").focus();
+  syncInert(); updateCue();
+  project.querySelector("[data-close]").focus({ preventScroll: true });
 }
-
-$("#pPlay").addEventListener("click", () => {
-  const p = PROJECTS[current];
-  const src = sourceOf(p).embed;
-  $("#pMedia").innerHTML = `<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(titleOf(p) || "Video")}"></iframe>`;
-  $("#pPlay").hidden = true;
+// "more from this film" clips play while hovered
+$("#pStrip").addEventListener("mouseover", e => {
+  const img = e.target.closest("img[data-clip]");
+  if (!img || !canPreview || img.parentNode.querySelector("video")) return;
+  const v = document.createElement("video");
+  Object.assign(v, { src: clipOf(img.dataset.clip), muted: true, loop: true, playsInline: true, autoplay: true });
+  img.parentNode.appendChild(v);
+  img.parentNode.addEventListener("mouseleave", () => v.remove(), { once: true });
 });
-
+function closeProjectView() {
+  if (project.hidden) return;
+  project.hidden = true;
+  $("#pFrame").innerHTML = "";                 // stops the video
+  $("#pStrip").innerHTML = "";
+  if (document.body.classList.contains("entered")) document.body.classList.remove("locked");
+  syncInert(); updateCue();
+  const y = pageY;
+  scrollTo({ top: y, behavior: "instant" }); requestAnimationFrame(() => scrollTo({ top: y, behavior: "instant" }));
+  lastFocus?.focus?.({ preventScroll: true });
+}
+// CLOSE / Escape: go back to the page it was opened from
+function closeProject() {
+  if (project.hidden) return;
+  if (cameFromSite) history.back();
+  else location.replace(`#${PAGE_OF[current.section]}`);
+}
 function step(dir) {
-  const visible = PROJECTS.filter(p => p.section === PROJECTS[current].section).map(p => p.i);
-  const k = visible.indexOf(current);
-  openProject(visible[(k + dir + visible.length) % visible.length]);
+  const list = PROJECTS.filter(q => q.section === current.section);
+  const k = list.indexOf(current);
+  location.replace(`#p/${list[(k + dir + list.length) % list.length].slug}`);  // Back still returns to the page
 }
 $("#pPrev").addEventListener("click", () => step(-1));
 $("#pNext").addEventListener("click", () => step(1));
-
 document.addEventListener("click", e => {
-  const t = e.target.closest(".tile[data-i]");
-  if (t) openProject(+t.dataset.i);
+  const t = e.target.closest(".tile[data-t]");
+  if (!t) return;
+  pendingTileClick = true;
+  location.hash = `p/${TILES[+t.dataset.t].p.slug}`;
 });
 
 /* ---------- info panel ---------- */
 const info = $("#info");
 $("[data-open-info]").addEventListener("click", () => {
-  lastFocus = document.activeElement;
+  lastFocus = document.activeElement; pageY = scrollY;
+  history.pushState({ info: true }, "", location.href);   // Back closes it
   info.hidden = false;
   document.body.classList.add("locked");
-  info.querySelector("[data-close]").focus();
+  syncInert(); updateCue();
+  info.querySelector("[data-close]").focus({ preventScroll: true });
 });
-
-/* ---------- closing ---------- */
-function closeAll() {
-  if (project.hidden && info.hidden) return;
-  project.hidden = info.hidden = true;
-  $("#pMedia").innerHTML = "";               // stops any playing video
+function closeInfo(fromHistory = false) {
+  if (info.hidden) return;
+  info.hidden = true;
   if (document.body.classList.contains("entered")) document.body.classList.remove("locked");
-  lastFocus?.focus?.();
+  syncInert(); updateCue();
+  scrollTo({ top: pageY, behavior: "instant" });
+  lastFocus?.focus?.({ preventScroll: true });
+  if (!fromHistory && history.state?.info) history.back();
 }
-document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeAll));
+info.querySelector("[data-close]").addEventListener("click", () => closeInfo());
+project.querySelector("[data-close]").addEventListener("click", closeProject);
 addEventListener("keydown", e => {
-  if (e.key === "Escape") closeAll();
+  if (e.key === "Escape") { if (!info.hidden) closeInfo(); else closeProject(); }
   if (!project.hidden && e.key === "ArrowRight") step(1);
   if (!project.hidden && e.key === "ArrowLeft") step(-1);
+  if (e.key !== "Tab") return;                         // keep Tab inside an open popup
+  const box = !project.hidden ? project : !info.hidden ? info : null;
+  if (!box) return;
+  const f = [...box.querySelectorAll("a[href], button:not([hidden]), iframe, video[controls]")].filter(el => el.offsetParent !== null);
+  if (!f.length) return;
+  if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
 });
-/* ---------- intro gate ---------- */
+
+/* ---------- section links on Passion Projects ---------- */
+document.querySelectorAll("[data-goto]").forEach(btn => btn.addEventListener("click", () => {
+  if (btn.dataset.goto === "storytelling") scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  else document.getElementById(btn.dataset.goto).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+}));
+
+/* ---------- intro ---------- */
 const gate = $("#gate");
 function enter() {
   document.body.classList.add("entered");
   document.body.classList.remove("locked");
   gate.setAttribute("aria-hidden", "true");
-  gate.inert = true;
-  scrollTo({ top: 0 });
-  setTimeout(updateHud, 50);
+  syncInert();
+  setTimeout(() => { updateHud(); updateCue(); }, 50);
+  if (!project.hidden) document.body.classList.add("locked");
 }
 function showGate() {
-  closeAll();
-  gate.inert = false;
+  if (!project.hidden) closeProject();
+  closeInfo();
   gate.removeAttribute("aria-hidden");
   document.body.classList.remove("entered");
   document.body.classList.add("locked");
+  syncInert(); updateCue();
   $("#enter").focus();
 }
 $("#enter").addEventListener("click", enter);
-// scrolling down or pressing Enter/arrow on the intro also enters
 gate.addEventListener("wheel", e => { if (e.deltaY > 20) enter(); }, { passive: true });
 addEventListener("keydown", e => {
   if (!document.body.classList.contains("entered") && ["ArrowDown", "PageDown", " "].includes(e.key) && e.target === document.body) { e.preventDefault(); enter(); }
@@ -496,87 +659,43 @@ gate.addEventListener("touchend", e => {
   if (touchY !== null && gate.scrollTop + gate.clientHeight >= gate.scrollHeight - 2 && touchY - e.changedTouches[0].clientY > 60) enter();
   touchY = null;
 });
-
-// "RGO-FILMS" in the corner brings the intro back
 $("[data-home]").addEventListener("click", e => { e.preventDefault(); showGate(); });
 
-/* ---------- crosshair cursor with labels (mouse only) ---------- */
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+/* ---------- round portrait cursor (mouse only) ---------- */
 if (finePointer) {
   const c = $("#cursor"), label = c.querySelector(".cursor-label");
-  let x = 0, y = 0, target = null, queued = false;
+  let x = -100, y = -100, cx = -100, cy = -100, target = null, running = false;
   document.body.classList.add("has-cursor");
-  const draw = () => {
-    queued = false;
-    c.style.transform = `translate(${x}px, ${y}px)`;
-    const text = !target ? "" :
-      target.closest(".tile") ? "PLAY" :
-      target.closest(".to-passion") ? "VIEW" :
-      target.closest("#enter") ? "ENTER" : "";
+  const frame = () => {
+    // follows the mouse with a slight, smooth lag
+    cx += (x - cx) * (reduceMotion ? 1 : .35); cy += (y - cy) * (reduceMotion ? 1 : .35);
+    c.style.transform = `translate(${cx}px, ${cy}px)`;
+    const text = !target ? "" : target.closest(".tile, .p-facade") ? "PLAY" : target.closest(".next-page") ? "VIEW" : target.closest("#enter") ? "ENTER" : "";
     if (label.textContent !== text) label.textContent = text;
     c.classList.toggle("label", !!text);
     c.classList.toggle("hot", !text && !!target?.closest("button, a"));
+    if (Math.abs(x - cx) > .3 || Math.abs(y - cy) > .3) requestAnimationFrame(frame); else running = false;
   };
-  addEventListener("mousemove", e => {
-    x = e.clientX; y = e.clientY; target = e.target;
-    c.classList.add("ready");
-    if (!queued) { queued = true; requestAnimationFrame(draw); }   // at most one update per frame
-  }, { passive: true });
-  // the page can move under a still mouse (scrolling, entering, page changes): re-check what's under it
-  const recheck = () => { target = document.elementFromPoint(x, y); if (!queued) { queued = true; requestAnimationFrame(draw); } };
-  addEventListener("scroll", recheck, { passive: true });
-  document.addEventListener("click", () => setTimeout(recheck, 50));
-  addEventListener("hashchange", () => setTimeout(recheck, 1100));
-  // hide it when the mouse leaves the window or goes into a video player
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  addEventListener("mousemove", e => { x = e.clientX; y = e.clientY; target = e.target; c.classList.add("ready"); kick(); }, { passive: true });
+  addEventListener("scroll", () => { target = document.elementFromPoint(x, y); kick(); }, { passive: true });
   document.addEventListener("mouseout", e => { if (!e.relatedTarget) c.classList.remove("ready"); });
 }
 
-/* ---------- hover previews: a muted clip plays inside the thumbnail ---------- */
-const canPreview = finePointer && !reduceMotion && !navigator.connection?.saveData;
-let previewTimer = null, previewBox = null;
-function stopPreview() {
-  clearTimeout(previewTimer);
-  previewBox?.querySelector(".hover-preview")?.remove();
-  previewBox = null;
-}
-function startPreview(box, p) {
-  const id = (p.link || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
-  if (!id || p.preview) return;                   // YouTube only; your own preview loops still work as before
-  stopPreview();
-  previewBox = box;
-  previewTimer = setTimeout(() => {               // short delay so just passing over doesn't load anything
-    const f = document.createElement("iframe");
-    f.className = "hover-preview";
-    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&start=15`;
-    f.allow = "autoplay; encrypted-media";
-    f.tabIndex = -1;
-    f.setAttribute("aria-hidden", "true");
-    f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 700));  // wait out YouTube's loading screen
-    box.appendChild(f);
-  }, 450);
-}
-if (canPreview) {
-  document.querySelectorAll(".tile").forEach(box => {
-    const p = PROJECTS[+box.dataset.i];
-    box.addEventListener("mouseenter", () => startPreview(box, p));
-    box.addEventListener("mouseleave", stopPreview);
-  });
-  addEventListener("scroll", () => { if (previewBox && !previewBox.matches(":hover")) stopPreview(); }, { passive: true });
-}
-
-/* ---------- scroll animations: things slide in as they come on screen ---------- */
+/* ---------- scroll animations ---------- */
 if ("IntersectionObserver" in window && !reduceMotion) {
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -6% 0px" });
-  const reveal = (el, i = 0) => {
-    el.classList.add("reveal");
-    el.style.setProperty("--d", `${(i % 3) * 90}ms`);
-    io.observe(el);
-  };
-  document.querySelectorAll(".logo, .passion-head, .sub-head, .sub-intro, .to-passion").forEach(el => reveal(el));
-  document.querySelectorAll(".m-row").forEach(r => reveal(r));
+  }), { rootMargin: "0px 0px -4% 0px" });
+  document.querySelectorAll(".page-head, .sub-head, .next-page").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+  document.querySelectorAll(".grid .tile").forEach((el, k) => {
+    el.classList.add("reveal"); el.style.setProperty("--d", `${(k % 4) * 60}ms`); io.observe(el);
+  });
 }
 
-showPage();
-firstPage = false;
+/* ---------- start ---------- */
+if (history.state?.info) history.replaceState(null, "", location.href);
+const start = parseRoute();
+route();
+if (start.project) enter();          // a shared project link skips the intro
+syncInert();
