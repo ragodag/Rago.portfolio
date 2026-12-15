@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAGO — Director</title>
+  <meta name="description" content="Music videos, cinematic films and short films directed by Rago.">
+  <meta property="og:title" content="RAGO — Director">
+  <meta property="og:description" content="Music videos, cinematic films and short films.">
+  <meta property="og:image" content="assets/share.jpg">
+  <meta name="theme-color" content="#FFF8F6">
+
+  <!-- Connect early to YouTube's image server so thumbnails appear fast -->
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fluo-gums.woff2" crossorigin>
+  <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
+  <link rel="preload" as="image" href="assets/portrait.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- ===== INTRO: the first thing people see. ENTER lifts it away to the reel ===== -->
+  <section class="gate" id="gate" aria-label="Introduction">
+    <div class="gate-inner">
+      <figure class="polaroid gate-photo">
+        <img src="assets/portrait.jpg" alt="Polaroid portrait of Rago" width="900" height="1095" fetchpriority="high">
+      </figure>
+      <div class="gate-copy">
+        <p class="gate-tag">RGO&#8209;FILMS / LONDON</p>
+        <h1 class="gate-name">RAGO</h1>
+        <p class="gate-intro">I'm Rago, a director, DOP and editor. I make music videos for artists, plus cinematic pieces and short films, and I shoot, cut and grade most of my own work.</p>
+        <button type="button" class="gate-enter" id="enter">
+          <span>ENTER</span>
+        </button>
+      </div>
+    </div>
+    <p class="gate-foot"><span>DIRECTOR</span><span>STORYTELLING</span><span>VFX</span></p>
+  </section>
+
+  <!-- ===== HUD: small text pinned to the corners, like a camera monitor ===== -->
+  <header class="hud hud-top">
+    <a href="#" class="hud-mark" data-home>RGO&#8209;FILMS</a>
+    <nav>
+      <a href="#" data-page-link="work">WORK</a>
+      <a href="#passion" data-page-link="passion">PASSION<span class="hide-sm"> PROJECTS</span></a>
+      <a class="ig" href="https://www.instagram.com/ragodag1/" target="_blank" rel="noopener" aria-label="Rago on Instagram">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+        <span class="hide-sm">INSTAGRAM</span>
+      </a>
+      <button type="button" data-open-info>INFO</button>
+      <a href="https://www.instagram.com/ragodag1/" target="_blank" rel="noopener">CONTACT</a>
+    </nav>
+  </header>
+
+  <div class="hud hud-bottom" aria-live="polite">
+    <div class="cats" role="group" aria-label="Sections">
+      <span class="cats-work">
+        <button type="button" class="is-on" data-goto="director">DIRECTOR</button>
+        <button type="button" data-goto="credits">CREDITS</button>
+      </span>
+      <span class="cats-passion">
+        <button type="button" class="is-on" data-goto="storytelling">STORYTELLING</button>
+        <button type="button" data-goto="vfx">VFX</button>
+      </span>
+    </div>
+    <span class="now-title" id="nowTitle"></span>
+    <span class="now-credit" id="nowCredit"></span>
+    <span class="counter"><b id="nowIndex">01</b> &ndash; <span id="total">00</span></span>
+  </div>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main">
+    <h2 class="logo" aria-label="Rago">
+      <span class="logo-word">RAGO</span>
+      <span class="logo-sub">DIRECTOR / DOP / EDITOR</span>
+    </h2>
+
+    <!-- Director videos (built from DIRECTOR in script.js) -->
+    <section class="wall-sec" id="director" aria-label="Director work">
+      <div class="mosaic mosaic-main" id="mosaic-director"></div>
+    </section>
+
+    <!-- Credits: work you assisted on (videos come from CREDITS in script.js) -->
+    <section class="sub credits" id="credits" aria-labelledby="h-credits">
+      <header class="sub-head">
+        <h3 id="h-credits">CREDITS</h3>
+        <span class="sub-count" id="count-credits">00</span>
+      </header>
+      <p class="sub-intro">On-set work: runner, production assistant and more.</p>
+      <div class="mosaic" id="mosaic-credits"></div>
+    </section>
+
+    <!-- Link through to the passion projects page -->
+    <a class="to-passion" href="#passion">
+      <span class="to-passion-small">MORE WORK</span>
+      <span class="to-passion-big">FUN <span class="slash">/</span> PASSION PROJECTS</span>
+    </a>
+  </main>
+
+  <!-- ===== FUN / PASSION PROJECTS (its own page at …/#passion) ===== -->
+  <div class="passion" id="passion" hidden>
+    <header class="passion-head">
+      <h2>FUN <span class="slash">/</span><br>PASSION PROJECTS</h2>
+      <p>The stuff I make for myself: stories I wanted to tell, and edits where I get to experiment.</p>
+    </header>
+
+    <section class="sub" id="storytelling" aria-labelledby="h-story">
+      <header class="sub-head">
+        <h3 id="h-story">STORYTELLING</h3>
+        <span class="sub-count" id="count-storytelling">00</span>
+      </header>
+      <div class="mosaic" id="mosaic-storytelling"></div>
+    </section>
+
+    <section class="sub" id="vfx" aria-labelledby="h-vfx">
+      <header class="sub-head">
+        <h3 id="h-vfx">VFX</h3>
+        <span class="sub-count" id="count-vfx">00</span>
+      </header>
+      <div class="mosaic" id="mosaic-vfx"></div>
+    </section>
+
+    <a class="to-passion back-to-work" href="#">
+      <span class="to-passion-small">BACK TO</span>
+      <span class="to-passion-big">DIRECTOR WORK</span>
+    </a>
+  </div>
+
+  <!-- ===== PROJECT PAGE (opens over everything) ===== -->
+  <div class="project" id="project" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+    <button type="button" class="p-close" data-close>CLOSE</button>
+    <div class="p-scroll">
+      <div class="p-frame vf">
+        <div class="p-media" id="pMedia"></div>
+        <button type="button" class="p-play" id="pPlay">PLAY</button>
+      </div>
+      <div class="p-head">
+        <h2 id="pTitle"></h2>
+        <p id="pArtist"></p>
+      </div>
+      <div class="p-info">
+        <span class="p-label">CREDIT</span>
+        <dl id="pCredits"></dl>
+        <div class="p-when"><span id="pDate"></span><span id="pPlace"></span></div>
+      </div>
+      <div class="p-nav">
+        <button type="button" id="pPrev">PREV</button>
+        <button type="button" id="pNext">NEXT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INFO / ABOUT / CONTACT ===== -->
+  <div class="info" id="info" role="dialog" aria-modal="true" aria-label="About Rago" hidden>
+    <button type="button" class="p-close" data-close>CLOSE</button>
+    <div class="info-inner">
+      <figure class="polaroid">
+        <img src="assets/portrait.jpg" alt="Polaroid portrait of Rago" width="900" height="1095" loading="lazy">
+      </figure>
+      <div class="info-copy">
+        <h2>RAGO</h2>
+        <p>Director, DOP and editor. I make music videos for artists, plus cinematic pieces and short films. I shoot, cut and grade most of my own work.</p>
+        <p>Open to music videos, visuals and collaborations.</p>
+        <dl class="info-list">
+          <dt>BASED</dt><dd>London, UK</dd>
+          <dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/ragodag1/" target="_blank" rel="noopener">@ragodag1</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+  <!-- red wipe shown when moving between Work and Passion Projects -->
+  <div class="wipe" id="wipe" aria-hidden="true"><span id="wipeText"></span></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
