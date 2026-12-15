@@ -113,15 +113,15 @@ const PORTFOLIO = [
 // Leave it empty [] to mix all projects automatically.
 // Clips from Storytelling projects (Haniel, Lagos) can go here too.
 const PORTFOLIO_ORDER = [
-  "clip-10", "clip-8", "clip-29", "clip-13", "clip-22",
-  "clip-26", "clip-20", "clip-4", "clip-21",
-  "clip-12", "clip-23", "clip-3", "clip-5", "clip-2",
-  "clip-27", "clip-17", "clip-24", "clip-16",
-  "clip-19", "clip-9", "clip-1", "clip-11", "clip-6",
-  "clip-14", "clip-18", "clip-25", "clip-15",
+  "clip-10", "clip-22", "clip-13", "clip-18", "clip-20",
+  "clip-8", "clip-12", "clip-29", "clip-15",
+  "clip-2", "clip-26", "clip-17", "clip-23", "clip-16",
+  "clip-21", "clip-6", "clip-5", "clip-27",
+  "clip-3", "clip-24", "clip-9", "clip-11", "clip-1",
+  "clip-14", "clip-25", "clip-19", "clip-28", "clip-4",
 ];
 // Clips shown as big tiles (twice the size) so your best work stands out.
-const FEATURED = ["clip-10", "clip-3", "clip-19"];
+const FEATURED = ["clip-10", "clip-17", "clip-3", "clip-19"];
 
 const CREDITS = [
   {
@@ -551,7 +551,7 @@ function openProject(p) {
         <span class="p-play">PLAY</span>
       </button>`;
     frame.querySelector(".p-facade").addEventListener("click", () => {
-      frame.innerHTML = `<iframe src="${esc(s.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+      frame.innerHTML = `<iframe src="${esc(s.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin" title="${esc(nameOf(p))}"></iframe>`;
     });
   } else {
