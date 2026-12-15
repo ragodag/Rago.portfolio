@@ -9,6 +9,7 @@
      link        – YouTube, Vimeo, Google Drive or Instagram link
                    (leave "" if it isn't posted yet: the page says
                    "full video coming soon")
+     type        – e.g. "Music Video", "Short Film", "Ad" (shows on the tile)
      description – a sentence or two about it (optional)
      year, place, runtime – optional, e.g. "2025", "Manchester", "3 min"
      credits     – list of [role, name] pairs
@@ -29,16 +30,18 @@ const PORTFOLIO = [
   {
     slug: "deebo",
     title: "Deebo",
+    type: "Music Video",
     artist: "Zaani",
     link: "https://www.youtube.com/watch?v=ZV2RTrbZaJE",
     description: "",
     year: "", place: "", runtime: "",
-    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"], ["VFX", "Rago"]],
     clips: ["clip-29", "clip-27", "clip-28"],
   },
   {
     slug: "venom",
     title: "Venom",
+    type: "Music Video",
     artist: "Maya Wasserman",
     link: "https://www.youtube.com/watch?v=XeZf6Ao2duw",
     description: "",
@@ -49,11 +52,12 @@ const PORTFOLIO = [
   {
     slug: "butterfly-tats",
     title: "Butterfly Tats",
+    type: "Music Video",
     artist: "BIG44",
     link: "https://www.youtube.com/watch?v=y59JEVTx2Zw",
     description: "",
     year: "", place: "", runtime: "",
-    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"], ["VFX", "Rago"]],
     clips: ["clip-23", "clip-14"],
   },
   // ---- add links and details when they're out ----
@@ -64,54 +68,59 @@ const PORTFOLIO = [
     link: "https://www.youtube.com/watch?v=kvDiif00TVM",
     description: "",
     year: "", place: "", runtime: "",
-    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"], ["VFX", "Rago"]],
     clips: ["clip-4", "clip-11"],
   },
   {
     slug: "wedding",
     title: "Wedding",
+    type: "Wedding Video",
     artist: "",
     link: "https://www.youtube.com/watch?v=JHdFj8AFypc",
     description: "",
     year: "", place: "", runtime: "",
-    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"], ["VFX", "Rago"]],
     clips: ["clip-26", "clip-24", "clip-25"],
   },
   {
     slug: "leafy-eyes",
     title: "Eyes",
+    type: "Music Video",
     artist: "Leafy",
     link: "",
     description: "",
     year: "", place: "", runtime: "",
-    credits: [],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"], ["VFX", "Rago"]],
     clips: ["clip-21", "clip-9", "clip-7"],
   },
   {
     slug: "football",
     title: "Football",
+    type: "Ad",
     artist: "",
     link: "",
     description: "",
     year: "", place: "", runtime: "",
-    credits: [],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"], ["VFX", "Rago"]],
     clips: ["clip-8", "clip-3"],
   },
 ];
 
 // Order of the tiles on the Portfolio page (best-looking first).
 // Use a clip name, or "<slug>#1" … "#4" for frames of a project with no clips yet.
+// Only clips listed here show on the Portfolio page (they all still show on their project page).
 // Leave it empty [] to mix all projects automatically.
-// Clips from Storytelling projects (e.g. Haniel) can go here too.
+// Clips from Storytelling projects (Haniel, Lagos) can go here too.
 const PORTFOLIO_ORDER = [
-  "clip-10", "clip-29", "clip-26", "clip-4",
-  "clip-21", "clip-22", "clip-8", "clip-13",
-  "clip-23", "clip-27", "clip-20", "clip-24",
-  "clip-17", "clip-9", "clip-11", "clip-12",
-  "clip-3", "clip-2", "clip-18", "clip-25",
-  "clip-28", "clip-14", "clip-16", "clip-7",
-  "clip-6", "clip-15", "clip-19",
+  "clip-10", "clip-8", "clip-29", "clip-13", "clip-22",
+  "clip-26", "clip-20", "clip-4", "clip-21",
+  "clip-12", "clip-23", "clip-3", "clip-5", "clip-2",
+  "clip-27", "clip-17", "clip-24", "clip-16",
+  "clip-19", "clip-9", "clip-1", "clip-11", "clip-6",
+  "clip-14", "clip-18", "clip-25", "clip-15",
 ];
+// Clips shown as big tiles (twice the size) so your best work stands out.
+const FEATURED = ["clip-10", "clip-3", "clip-19"];
 
 const CREDITS = [
   {
@@ -138,16 +147,18 @@ const STORYTELLING = [
   {
     slug: "haniel",
     title: "Haniel",
+    type: "Short Film",
     link: "https://www.youtube.com/watch?v=qx9fIa0xMls",
-    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"], ["VFX", "Rago"]],
     clips: ["clip-22", "clip-17", "clip-18", "clip-15"],
   },
   {
     slug: "lagos",
     title: "Lagos",
+    type: "Short Film",
     link: "https://www.youtube.com/watch?v=9fNABqHT-Us",
     place: "Nigeria",
-    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"], ["VFX", "Rago"]],
     clips: ["clip-5", "clip-1"],
   },
   {
@@ -251,9 +262,11 @@ function portfolioTiles() {
     const other = PROJECTS.find(p => p.section !== "portfolio" && p.clips?.includes(t));
     if (other) out.push(tileFor(other, t));
   }
-  // anything not in PORTFOLIO_ORDER: mixed in project by project
+  if (PORTFOLIO_ORDER.length) { out.forEach(t => { if (t.clip && FEATURED.includes(t.clip)) t.big = true; }); return out; }
+  // no order given: mix every project's clips automatically
   const rest = list.map(p => [...all.entries()].filter(([, t]) => t.p === p).map(([, t]) => t));
   for (let k = 0; rest.some(r => r[k]); k++) for (const r of rest) if (r[k]) out.push(r[k]);
+  out.forEach(t => { if (t.clip && FEATURED.includes(t.clip)) t.big = true; });
   return out;
 }
 const TILES = [];
@@ -264,10 +277,11 @@ function tileHTML(t, load) {
     ? `<span class="thumb${t.ytCrop ? " yt" : ""}"><img src="${esc(t.still)}" alt="" decoding="async" ${load}></span>`
     : `<span class="slot">VIDEO COMING SOON</span>`;
   return `
-    <button class="tile" type="button" data-t="${t.id}" aria-label="Open ${esc(label || nameOf(p))}">
+    <button class="tile${t.big ? " big" : ""}" type="button" data-t="${t.id}" aria-label="Open ${esc(label || nameOf(p))}">
       ${img}
       <span class="tile-info">
         ${titleOf(p) ? `<b>${esc(titleOf(p))}</b>` : ""}
+        ${p.type ? `<span class="type">${esc(p.type)}</span>` : ""}
         ${rolesOf(p) ? `<span>${esc(rolesOf(p))}</span>` : ""}
       </span>
     </button>`;
@@ -550,7 +564,7 @@ function openProject(p) {
   $("#pCredits").innerHTML = p.credits.length
     ? `<dt class="p-label">CREDITS</dt><dd></dd>` + p.credits.map(([r, n]) => `<dt>${esc(r)}</dt><dd>${esc(n || "")}</dd>`).join("")
     : "";
-  const meta = [["YEAR", p.year], ["PLACE", p.place], ["RUNTIME", p.runtime]].filter(([, v]) => v);
+  const meta = [["TYPE", p.type], ["YEAR", p.year], ["PLACE", p.place], ["RUNTIME", p.runtime]].filter(([, v]) => v);
   $("#pMeta").innerHTML = meta.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
   const more = p.clips.filter(c => c !== cover?.clip);
   $("#pMore").hidden = !more.length;
