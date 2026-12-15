@@ -102,14 +102,15 @@ const PORTFOLIO = [
 // Order of the tiles on the Portfolio page (best-looking first).
 // Use a clip name, or "<slug>#1" … "#4" for frames of a project with no clips yet.
 // Leave it empty [] to mix all projects automatically.
+// Clips from Storytelling projects (e.g. Haniel) can go here too.
 const PORTFOLIO_ORDER = [
   "clip-10", "clip-29", "clip-26", "clip-4",
-  "clip-21", "clip-8", "clip-13",
+  "clip-21", "clip-22", "clip-8", "clip-13",
   "clip-23", "clip-27", "clip-20", "clip-24",
-  "clip-9", "clip-11", "clip-12",
-  "clip-3", "clip-2", "clip-25", "clip-28",
-  "clip-14", "clip-16", "clip-7",
-  "clip-6", "clip-19",
+  "clip-17", "clip-9", "clip-11", "clip-12",
+  "clip-3", "clip-2", "clip-18", "clip-25",
+  "clip-28", "clip-14", "clip-16", "clip-7",
+  "clip-6", "clip-15", "clip-19",
 ];
 
 const CREDITS = [
@@ -244,7 +245,12 @@ function portfolioTiles() {
     else if (coverOf(p)) all.set(p.slug, tileFor(p, 0));
   }
   const out = [];
-  for (const t of PORTFOLIO_ORDER) if (all.has(t)) { out.push(all.get(t)); all.delete(t); }
+  for (const t of PORTFOLIO_ORDER) {
+    if (all.has(t)) { out.push(all.get(t)); all.delete(t); continue; }
+    // a clip from a Storytelling/VFX project can be shown here too (it still opens its own page)
+    const other = PROJECTS.find(p => p.section !== "portfolio" && p.clips?.includes(t));
+    if (other) out.push(tileFor(other, t));
+  }
   // anything not in PORTFOLIO_ORDER: mixed in project by project
   const rest = list.map(p => [...all.entries()].filter(([, t]) => t.p === p).map(([, t]) => t));
   for (let k = 0; rest.some(r => r[k]); k++) for (const r of rest) if (r[k]) out.push(r[k]);
