@@ -346,7 +346,7 @@ function stopPreview() {
   if (old) { old.querySelector("video")?.pause(); old.remove(); }
   previewBox = null;
 }
-function startPreview(box, t) {
+function startPreview(box, t, now) {
   if (!t.clip && !t.yt) return;
   stopPreview();
   previewBox = box;
@@ -363,6 +363,11 @@ function startPreview(box, t) {
       v.addEventListener("playing", () => wrap.classList.add("on"), { once: true });
       wrap.appendChild(v);
       v.play().catch(() => {});
+      if (!finePointer) {                           // phones: say how to open the full video
+        const hint = document.createElement("em");
+        hint.className = "tap-hint"; hint.textContent = "TAP AGAIN TO WATCH";
+        wrap.appendChild(hint);
+      }
     } else {                                        // no clip yet: a muted YouTube preview
       const f = document.createElement("iframe");
       f.src = `https://www.youtube-nocookie.com/embed/${t.yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${t.yt}&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&start=${t.start || 12}`;
@@ -370,7 +375,7 @@ function startPreview(box, t) {
       f.addEventListener("load", () => setTimeout(() => wrap.classList.add("on"), 700));
       wrap.appendChild(f);
     }
-  }, t.clip ? 120 : 450);
+  }, now ? 0 : t.clip ? 120 : 450);
 }
 
 let hovered = null;
@@ -385,7 +390,12 @@ document.querySelectorAll(".tile").forEach(box => {
   box.addEventListener("focus", () => { if (box.matches(":focus-visible")) on(); });
   box.addEventListener("blur", off);
 });
-addEventListener("scroll", () => { if (previewBox && !previewBox.matches(":hover, :focus-visible")) { stopPreview(); } }, { passive: true });
+addEventListener("scroll", () => {
+  if (!previewBox) return;
+  if (finePointer) { if (!previewBox.matches(":hover, :focus-visible")) stopPreview(); return; }
+  const r = previewBox.getBoundingClientRect();     // phones: keep playing until it's scrolled away
+  if (r.bottom < 0 || r.top > innerHeight) { previewBox.classList.remove("tapped"); stopPreview(); }
+}, { passive: true });
 
 /* ---------- bottom bar ---------- */
 let page = null;
@@ -585,6 +595,15 @@ $("#pNext").addEventListener("click", () => step(1));
 document.addEventListener("click", e => {
   const t = e.target.closest(".tile[data-t]");
   if (!t) return;
+  const tile = TILES[+t.dataset.t];
+  // phones: first tap plays the clip in the tile, second tap opens the full video
+  if (!finePointer && tile.clip && previewBox !== t) {
+    document.querySelectorAll(".tile.tapped").forEach(b => b.classList.remove("tapped"));
+    t.classList.add("tapped");
+    startPreview(t, tile, true);
+    return;
+  }
+  t.classList.remove("tapped");
   pendingTileClick = true;
   location.hash = `p/${TILES[+t.dataset.t].p.slug}`;
 });
