@@ -64,6 +64,7 @@ const PORTFOLIO = [
   {
     slug: "saturday-night-fever",
     title: "Saturday Night Fever",
+    type: "Short Film",
     artist: "",
     link: "https://www.youtube.com/watch?v=kvDiif00TVM",
     description: "",
