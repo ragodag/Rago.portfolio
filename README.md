@@ -1,6 +1,6 @@
 # RAGO — portfolio
 
-Director, DOP and editor, Manchester. Live at https://ragodag.github.io/Rago.portfolio/
+Director, DOP and editor, Manchester. Live at https://rago.work/
 
 Plain HTML/CSS/JS — no build step. GitHub Pages serves it straight from the `main` branch.
 
