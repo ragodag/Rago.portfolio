@@ -458,7 +458,7 @@ addEventListener("resize", () => updateCue());
 const cue = $("#scrollCue");
 function updateCue() {
   const entered = document.body.classList.contains("entered");
-  const overlay = !$("#project").hidden || !$("#info").hidden;
+  const overlay = !$("#project").hidden || !$("#info").hidden || !$("#book").hidden;
   const more = document.documentElement.scrollHeight - innerHeight - scrollY > 140;
   cue.classList.toggle("show", entered && !overlay && more && scrollY < 80);
 }
@@ -467,7 +467,7 @@ cue.addEventListener("click", () => scrollBy({ top: innerHeight * .7, behavior: 
 /* ---------- what can be reached by Tab / screen readers right now ---------- */
 function syncInert() {
   const gateUp = !document.body.classList.contains("entered");
-  const popupUp = !$("#project").hidden || !$("#info").hidden;
+  const popupUp = !$("#project").hidden || !$("#info").hidden || !$("#book").hidden;
   for (const el of document.querySelectorAll(".page, .hud, .scroll-cue")) el.inert = gateUp || popupUp;
   $("#gate").inert = !gateUp || popupUp;
 }
@@ -476,6 +476,7 @@ function syncInert() {
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 function parseRoute() {
   const h = decodeURIComponent(location.hash.slice(1));
+  if (h === "book") return { page: page || "portfolio", project: null, book: true };
   if (h.startsWith("p/")) {
     const p = bySlug[h.slice(2)];
     if (p) return { page: PAGE_OF[p.section], project: p };
@@ -505,8 +506,9 @@ function route() {
     if (pageChange) showPage(r.page);
     if (r.project) openProject(r.project);
     else closeProjectView();
+    if (r.book) openBook(); else closeBookView();
     if (!r.project && history.state?.info !== true) closeInfo(true);
-    document.title = r.project ? `${nameOf(r.project)} — RAGO` : `RAGO — ${PAGES[r.page][0] + PAGES[r.page].slice(1).toLowerCase()}`;
+    document.title = r.book ? "Book — RAGO" : r.project ? `${nameOf(r.project)} — RAGO` : `RAGO — ${PAGES[r.page][0] + PAGES[r.page].slice(1).toLowerCase()}`;
   };
   if (pageChange && entered && !firstRoute && !reduceMotion && $("#project").hidden) {
     wiping = true;
@@ -651,16 +653,205 @@ function closeInfo(fromHistory = false) {
 info.querySelector("[data-close]").addEventListener("click", () => closeInfo());
 project.querySelector("[data-close]").addEventListener("click", closeProject);
 addEventListener("keydown", e => {
-  if (e.key === "Escape") { if (!info.hidden) closeInfo(); else closeProject(); }
+  if (e.key === "Escape") { if (!book.hidden) closeBook(); else if (!info.hidden) closeInfo(); else closeProject(); }
   if (!project.hidden && e.key === "ArrowRight") step(1);
   if (!project.hidden && e.key === "ArrowLeft") step(-1);
   if (e.key !== "Tab") return;                         // keep Tab inside an open popup
-  const box = !project.hidden ? project : !info.hidden ? info : null;
+  const box = !book.hidden ? book : !project.hidden ? project : !info.hidden ? info : null;
   if (!box) return;
-  const f = [...box.querySelectorAll("a[href], button:not([hidden]), iframe, video[controls]")].filter(el => el.offsetParent !== null);
+  const f = [...box.querySelectorAll("a[href], button:not([hidden]), iframe, video[controls], input:not([tabindex='-1']), select, textarea")].filter(el => el.offsetParent !== null);
   if (!f.length) return;
   if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
   else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+});
+
+
+/* ================================================================
+   BOOKING  (address #book)
+   The form is sent by FormSubmit (formsubmit.co), which emails the request
+   to Rago and sends the client an automatic reply written below.
+================================================================ */
+const BOOK_TO = "https://formsubmit.co/ajax/edkrago@gmail.com";
+
+// What the automatic reply says for each kind of job.
+// price: leave "" until the rates are decided; the email then promises a quote instead.
+const SERVICES = {
+  "Music video": {
+    offer: [
+      "Concept and treatment",
+      "Directing",
+      "Camera and lighting (DOP)",
+      "Editing and colour grade",
+      "VFX where the idea needs it",
+      "I can make the whole video, or just the parts you need",
+    ],
+    price: "",
+  },
+  "Short film": {
+    offer: [
+      "Developing the idea and treatment",
+      "Directing and camera",
+      "Editing and colour grade",
+      "VFX and titles",
+    ],
+    price: "",
+  },
+  "Ad / brand content": {
+    offer: [
+      "A concept built around your brand or product",
+      "Shooting and lighting",
+      "Edit and colour grade",
+      "Cut-downs for every format (16:9, 9:16, 1:1)",
+    ],
+    price: "",
+  },
+  "Wedding / event": {
+    offer: [
+      "Filming on the day",
+      "A cinematic highlight film, edited and colour graded",
+    ],
+    price: "",
+  },
+  "Edit / colour / VFX only": {
+    offer: [
+      "Editing from your footage",
+      "Colour grade",
+      "VFX and clean-up",
+      "Exports ready for YouTube, Instagram and TikTok",
+    ],
+    price: "",
+  },
+  "Something else": {
+    offer: ["Directing, camera, editing, colour and VFX, in whatever mix you need"],
+    price: "",
+  },
+};
+
+function autoReply(d) {
+  const first = d.name.trim().split(/\s+/)[0];
+  const s = SERVICES[d.service] || SERVICES["Something else"];
+  return [
+    `Hi ${first},`,
+    "",
+    `Thanks for getting in touch about your ${d.service.toLowerCase()}${d.artist ? ` for ${d.artist}` : ""}. Your request has come through and I'll reply personally within 48 hours.`,
+    "",
+    "WHAT I CAN OFFER",
+    ...s.offer.map(x => `- ${x}`),
+    "",
+    "RATES",
+    s.price || "Every project is different, so I'll send you a quote based on what you've told me.",
+    "",
+    "HOW IT WORKS",
+    "1. We talk through the idea, on a call or over DMs.",
+    "2. I send you a plan and a quote.",
+    "3. We lock in a date, shoot, and I deliver the final cut.",
+    "",
+    "See my work: https://rago.work",
+    "Instagram: @ragodag1",
+    "",
+    "Rago",
+  ].join("\n");
+}
+
+const book = $("#book"), bookForm = $("#bookForm");
+let bookFromSite = false, bookClick = false;
+document.addEventListener("click", e => {
+  if (!e.target.closest('a[href="#book"]')) return;
+  bookClick = true;
+  if (!info.hidden) closeInfo(true);
+});
+function openBook() {
+  if (!book.hidden) return;
+  bookFromSite = bookClick; bookClick = false;
+  if (project.hidden && info.hidden) { lastFocus = document.activeElement; pageY = scrollY; }
+  book.hidden = false;
+  book.querySelector(".book-scroll").scrollTop = 0;
+  document.body.classList.add("locked");
+  syncInert(); updateCue();
+  book.querySelector("[data-close]").focus({ preventScroll: true });
+}
+function closeBookView() {
+  if (book.hidden) return;
+  book.hidden = true;
+  if (document.body.classList.contains("entered")) document.body.classList.remove("locked");
+  syncInert(); updateCue();
+  scrollTo({ top: pageY, behavior: "instant" });
+  lastFocus?.focus?.({ preventScroll: true });
+}
+function closeBook() {
+  if (book.hidden) return;
+  if (bookFromSite) history.back();
+  else location.replace(`#${page || "portfolio"}`);
+}
+book.querySelector("[data-close]").addEventListener("click", closeBook);
+
+function bookError(msg) {
+  const el = $("#bookError");
+  el.textContent = msg; el.hidden = !msg;
+}
+bookForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = new FormData(bookForm);
+  if (f.get("_honey")) return;                      // a bot filled the hidden box
+  const d = {
+    service: f.get("service") || "",
+    roles: f.getAll("roles").join(", "),
+    name: (f.get("name") || "").trim(),
+    email: (f.get("email") || "").trim(),
+    artist: (f.get("artist") || "").trim(),
+    handle: (f.get("handle") || "").trim(),
+    date: (f.get("date") || "").trim(),
+    location: (f.get("location") || "").trim(),
+    budget: f.get("budget") || "",
+    message: (f.get("message") || "").trim(),
+    links: (f.get("links") || "").trim(),
+  };
+  const bad = !d.service ? ["Pick what you want to book me for.", bookForm.querySelector('[name="service"]')]
+    : !d.name ? ["Add your name.", bookForm.elements.name]
+    : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ? ["Add an email I can reply to.", bookForm.elements.email]
+    : !d.message ? ["Tell me a bit about the project.", bookForm.elements.message]
+    : null;
+  if (bad) { bookError(bad[0]); bad[1].focus(); return; }
+  bookError("");
+
+  const btn = $("#bookSend");
+  btn.disabled = true; btn.firstElementChild.textContent = "SENDING…";
+  try {
+    const res = await fetch(BOOK_TO, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        "Booking for": d.service,
+        "Needs": d.roles || "Not said",
+        name: d.name,
+        email: d.email,
+        "Artist / brand": d.artist || "-",
+        "Instagram / phone": d.handle || "-",
+        "Shoot date": d.date || "-",
+        "Location": d.location || "-",
+        "Budget": d.budget,
+        message: d.message,
+        "Links": d.links || "-",
+        _subject: `New booking: ${d.service} from ${d.name}`,
+        _template: "table",
+        _captcha: "false",
+        _autoresponse: autoReply(d),
+      }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.status);
+    $("#bookName").textContent = d.name.split(/\s+/)[0];
+    $("#bookService").textContent = d.service.toLowerCase();
+    bookForm.hidden = true;
+    const done = $("#bookDone");
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+    book.querySelector(".book-scroll").scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  } catch {
+    bookError("That didn't send. Please try again, or email edkrago@gmail.com.");
+  } finally {
+    btn.disabled = false; btn.firstElementChild.textContent = "SEND REQUEST";
+  }
 });
 
 /* ---------- section links on Passion Projects ---------- */
@@ -677,10 +868,11 @@ function enter() {
   gate.setAttribute("aria-hidden", "true");
   syncInert();
   setTimeout(() => { updateHud(); updateCue(); }, 50);
-  if (!project.hidden) document.body.classList.add("locked");
+  if (!project.hidden || !book.hidden) document.body.classList.add("locked");
 }
 function showGate() {
   if (!project.hidden) closeProject();
+  if (!book.hidden) closeBook();
   closeInfo();
   gate.removeAttribute("aria-hidden");
   document.body.classList.remove("entered");
@@ -737,5 +929,5 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 if (history.state?.info) history.replaceState(null, "", location.href);
 const start = parseRoute();
 route();
-if (start.project) enter();          // a shared project link skips the intro
+if (start.project || start.book) enter();   // a shared project or booking link skips the intro
 syncInert();

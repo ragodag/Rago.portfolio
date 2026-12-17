@@ -56,8 +56,12 @@
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
         <span class="hide-sm">INSTAGRAM</span>
       </a>
+      <a class="ig" href="https://uk.pinterest.com/Rago165/" target="_blank" rel="noopener" aria-label="Rago on Pinterest">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11.3 8.2c2.9-.6 4.9 1 4.5 3.6-.4 2.4-2.3 3.5-3.6 2.7-.6-.4-.8-1-.8-1L10 19.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="hide-sm">PINTEREST</span>
+      </a>
       <button type="button" data-open-info>INFO</button>
-      <a href="mailto:edkrago@gmail.com">CONTACT</a>
+      <a class="book-link" href="#book">BOOK</a>
     </div>
   </header>
 
@@ -167,7 +171,98 @@
           <dt>BASED</dt><dd>Manchester, UK</dd>
           <dt>EMAIL</dt><dd><a href="mailto:edkrago@gmail.com">edkrago@gmail.com</a></dd>
           <dt>INSTAGRAM</dt><dd><a href="https://www.instagram.com/ragodag1/" target="_blank" rel="noopener">@ragodag1</a></dd>
+          <dt>PINTEREST</dt><dd><a href="https://uk.pinterest.com/Rago165/" target="_blank" rel="noopener">Rago165</a></dd>
         </dl>
+        <a class="info-book" href="#book">BOOK ME</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===== BOOKING (opens over everything, address #book) ===== -->
+  <div class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle" hidden>
+    <div class="p-bar"><span></span><button type="button" class="p-btn p-close" data-close>CLOSE</button><span></span></div>
+    <div class="book-scroll">
+      <div class="book-layout">
+        <div class="book-intro">
+          <h2 id="bookTitle">BOOK ME</h2>
+          <p>Tell me what you're making and I'll email you straight back with my rates and what I can offer for it. I reply personally within 48 hours.</p>
+        </div>
+
+        <form class="book-form" id="bookForm" novalidate>
+          <fieldset class="bf-type">
+            <legend>What do you want to book me for? <i>*</i></legend>
+            <div class="bf-chips">
+              <label><input type="radio" name="service" value="Music video" required><span>Music video</span></label>
+              <label><input type="radio" name="service" value="Short film"><span>Short film</span></label>
+              <label><input type="radio" name="service" value="Ad / brand content"><span>Ad / brand</span></label>
+              <label><input type="radio" name="service" value="Wedding / event"><span>Wedding / event</span></label>
+              <label><input type="radio" name="service" value="Edit / colour / VFX only"><span>Edit, colour or VFX only</span></label>
+              <label><input type="radio" name="service" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bf-roles">
+            <legend>What do you need from me?</legend>
+            <div class="bf-chips">
+              <label><input type="checkbox" name="roles" value="Directing"><span>Directing</span></label>
+              <label><input type="checkbox" name="roles" value="Camera / DOP"><span>Camera / DOP</span></label>
+              <label><input type="checkbox" name="roles" value="Editing"><span>Editing</span></label>
+              <label><input type="checkbox" name="roles" value="Colour grade"><span>Colour grade</span></label>
+              <label><input type="checkbox" name="roles" value="VFX"><span>VFX</span></label>
+              <label><input type="checkbox" name="roles" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+
+          <div class="bf-row">
+            <label class="bf-field"><span>Your name <i>*</i></span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+            <label class="bf-field"><span>Email <i>*</i></span><input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+          </div>
+          <div class="bf-row">
+            <label class="bf-field"><span>Artist or brand name</span><input type="text" name="artist" maxlength="80"></label>
+            <label class="bf-field"><span>Instagram or phone</span><input type="text" name="handle" maxlength="80"></label>
+          </div>
+          <div class="bf-row">
+            <label class="bf-field"><span>Shoot date</span><input type="text" name="date" placeholder="e.g. late March, or flexible" maxlength="80"></label>
+            <label class="bf-field"><span>Location</span><input type="text" name="location" placeholder="e.g. Manchester" maxlength="80"></label>
+          </div>
+          <label class="bf-field"><span>Budget</span>
+            <select name="budget">
+              <option value="Not sure yet">Not sure yet</option>
+              <option>Under £300</option>
+              <option>£300 to £750</option>
+              <option>£750 to £1,500</option>
+              <option>£1,500 to £3,000</option>
+              <option>£3,000+</option>
+            </select>
+          </label>
+          <label class="bf-field"><span>Tell me about it <i>*</i></span>
+            <textarea name="message" rows="5" required maxlength="3000" placeholder="The idea, the vibe, anything you've got so far."></textarea>
+          </label>
+          <label class="bf-field"><span>Links</span><input type="text" name="links" placeholder="Song, references, mood board…" maxlength="500"></label>
+          <input type="text" name="_honey" class="bf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <p class="bf-error" id="bookError" role="alert" hidden></p>
+          <button type="submit" class="bf-send" id="bookSend"><span>SEND REQUEST</span></button>
+          <p class="bf-note">You'll get an email with my rates and what's included straight away. Check your junk folder if it doesn't show up.</p>
+        </form>
+
+        <div class="book-done" id="bookDone" hidden tabindex="-1">
+          <h3>SENT</h3>
+          <p>Thanks <span id="bookName"></span>. I've emailed you my rates and what I can offer for your <span id="bookService"></span>. I'll reply personally within 48 hours.</p>
+          <p class="bf-note">Nothing there? Check your junk folder, or DM me on <a href="https://www.instagram.com/ragodag1/" target="_blank" rel="noopener">Instagram</a>.</p>
+        </div>
+
+        <div class="book-more">
+          <ul class="book-offer">
+            <li><b>Music videos</b>Concept, directing, camera, edit, grade and VFX, or just the part you need.</li>
+            <li><b>Short films</b>Narrative and documentary pieces, from treatment to final grade.</li>
+            <li><b>Ads and brand content</b>Promos, product films and social cut-downs.</li>
+            <li><b>Weddings and events</b>Cinematic highlight films.</li>
+            <li><b>Edit, colour or VFX only</b>Send me your footage and I'll cut, grade or finish it.</li>
+          </ul>
+          <p class="book-alt">Rather message? <a href="https://www.instagram.com/ragodag1/" target="_blank" rel="noopener">DM @ragodag1</a> or email <a href="mailto:edkrago@gmail.com">edkrago@gmail.com</a>.</p>
+        </div>
       </div>
     </div>
   </div>
