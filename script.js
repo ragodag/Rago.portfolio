@@ -146,6 +146,13 @@ const CREDITS = [
 
 const STORYTELLING = [
   {
+    slug: "shawarma-gangstas",
+    title: "Shawarma Gangstas",
+    type: "Short Film Trailer",
+    link: "https://www.youtube.com/watch?v=0pZgYAmhN3s",
+    credits: [["Director", "Rago"], ["DOP", "Rago"], ["Editor", "Rago"]],
+  },
+  {
     slug: "haniel",
     title: "Haniel",
     type: "Short Film",
